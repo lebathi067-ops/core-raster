@@ -43,3 +43,5 @@ Thumbs.db
 
 # Local research scratch reports (kept locally, not pushed)
 *_analysis_report.txt
+
+*:Zone.Identifier
