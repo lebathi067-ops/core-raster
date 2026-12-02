@@ -12,10 +12,8 @@ export function ZaloButton() {
   // never covers product cards or sticky action bars until the user expands it.
   const [collapseOverride, setCollapseOverride] = useState<boolean | null>(null);
   const isCollapsed = collapseOverride ?? isMobile;
-  const zaloUrl = process.env.NEXT_PUBLIC_ZALO_URL || 'https://zalo.me/84363267165';
-  const facebookUrl =
-    process.env.NEXT_PUBLIC_FACEBOOK_URL ||
-    'https://www.facebook.com/bathi2008?locale=vi_VN';
+  const zaloUrl = 'https://zalo.me/84363267165';
+  const facebookUrl = 'https://www.facebook.com/bathi2008?locale=vi_VN';
 
   return (
     <div

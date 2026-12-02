@@ -180,6 +180,7 @@ describe('Layout chrome, navigation, support dock, music bar, and policy shell',
     expect(footerHtml).toContain(`src="${BRAND_LOGO_MARK_LIGHT_PATH}"`);
     expect(footerHtml).toContain(VI_MESSAGES.brand.name);
     expect(footerHtml).toContain('data-testid="footer-github-button"');
+    expect(footerHtml).toContain('href="https://github.com/lebathi067-ops/core-raster"');
     expect(footerHtml).not.toContain('<ul');
     expect(footerHtml).not.toContain('<ol');
 
