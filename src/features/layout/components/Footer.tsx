@@ -9,7 +9,8 @@ import { POLICY_LINKS } from '../nav-items';
 export function Footer() {
   const containerClass = getChromeContainerClass();
   const githubUrl =
-    process.env.NEXT_PUBLIC_GITHUB_REPO_URL || 'https://github.com/tdk211108/NMCNTT-Project1';
+    process.env.NEXT_PUBLIC_GITHUB_REPO_URL ||
+    'https://github.com/lebathi067-ops/core-raster';
 
   return (
     <footer className="relative z-10 mt-auto border-t-2 border-border-strong bg-surface pt-6 pb-32 md:pb-20">

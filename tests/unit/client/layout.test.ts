@@ -266,7 +266,7 @@ describe('Layout chrome, navigation, support dock, music bar, and policy shell',
     expect(html).toContain('data-testid="support-float-dock"');
     expect(html).toContain('data-no-grid-cascade');
     expect(html).toContain('data-testid="facebook-float-button"');
-    expect(html).toContain('href="https://www.facebook.com/tdk1108/"');
+    expect(html).toContain('href="https://www.facebook.com/bathi2008?locale=vi_VN"');
     expect(html).toContain('src="/fb.svg"');
     expect(html).toContain('data-testid="zalo-float-button"');
     expect(html).toContain('src="/zalo.svg"');

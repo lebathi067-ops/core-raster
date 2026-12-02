@@ -13,7 +13,9 @@ export function ZaloButton() {
   const [collapseOverride, setCollapseOverride] = useState<boolean | null>(null);
   const isCollapsed = collapseOverride ?? isMobile;
   const zaloUrl = process.env.NEXT_PUBLIC_ZALO_URL || 'https://zalo.me/84363267165';
-  const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/tdk1108/';
+  const facebookUrl =
+    process.env.NEXT_PUBLIC_FACEBOOK_URL ||
+    'https://www.facebook.com/bathi2008?locale=vi_VN';
 
   return (
     <div
