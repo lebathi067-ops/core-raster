@@ -296,16 +296,19 @@ export function CartView({ state, actions }: CartViewProps) {
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="flex min-w-0 flex-col gap-3 lg:col-span-2">
-            <label className="flex min-h-10 cursor-pointer items-center gap-2.5 px-1 text-sm font-medium text-ink">
+            <label className="flex min-h-10 cursor-pointer select-none items-center gap-2.5 px-1 text-sm font-medium text-ink">
               <input
                 type="checkbox"
                 checked={state.allSelected}
                 aria-label={VI_MESSAGES.cart.selectAll}
                 data-testid={TEST_IDS.cart.selectAll}
                 onChange={(event) => actions.onToggleAllSelected(event.target.checked)}
-                className="h-4 w-4 accent-accent-ink"
+                className="h-5 w-5 shrink-0 cursor-pointer accent-accent-ink"
               />
               <span>{VI_MESSAGES.cart.selectAll}</span>
+              <span className="ml-auto font-mono text-xs text-ink-muted">
+                {VI_MESSAGES.cart.selectedItemsSummary(state.selectedCount)}
+              </span>
             </label>
             {state.lines.map((line) => {
               const inputValue =
@@ -315,7 +318,11 @@ export function CartView({ state, actions }: CartViewProps) {
                 <Card
                   key={line.productId}
                   data-testid={TEST_IDS.cart.item(line.productId)}
-                  className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:p-4"
+                  className={`grid grid-cols-1 gap-3 p-3.5 transition-colors duration-150 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:p-4 ${
+                    isSelected
+                      ? 'border-accent-ink/70 bg-accent/[0.04] shadow-[0_0_0_1px_var(--color-accent-ink),0_0_18px_-6px_var(--color-accent)]'
+                      : 'opacity-80 hover:opacity-100'
+                  }`}
                 >
                   <div className="flex min-w-0 items-start gap-3 sm:items-center">
                     <input
@@ -326,7 +333,7 @@ export function CartView({ state, actions }: CartViewProps) {
                       onChange={(event) =>
                         actions.onToggleSelected(line.productId, event.target.checked)
                       }
-                      className="mt-1 h-4 w-4 shrink-0 accent-accent-ink sm:mt-0"
+                      className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-accent-ink sm:mt-0"
                     />
                     <ProductImage
                       src={line.imageUrl}

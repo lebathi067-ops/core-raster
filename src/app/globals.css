@@ -21,15 +21,15 @@
   --color-border: #383C46;
   --color-border-strong: #8E939B;
 
-  /* ROG Matrix 30th Edition Hardware Crimson */
-  --color-primary: #C8102E;
-  --color-primary-hover: #B81424;
-  --color-primary-fg: #FFFFFF;
+  /* Electric Cyan tech accent on dark graphite */
+  --color-primary: #06B6D4;
+  --color-primary-hover: #22D3EE;
+  --color-primary-fg: #06232B;
 
-  --color-accent: #C8102E;
-  --color-accent-fg: #FFFFFF;
-  --color-accent-ink: #FF5C66;
-  --color-signal: #FF1E2D;
+  --color-accent: #06B6D4;
+  --color-accent-fg: #06232B;
+  --color-accent-ink: #38DFF5;
+  --color-signal: #67E8F9;
   --color-gunmetal: #8E939B;
 
   --color-danger: #FF4D58;
@@ -49,25 +49,25 @@
   --color-demo-fg: #FDE68A;
 
   --color-shadow: #000000;
-  --color-shadow-accent: #C8102E;
+  --color-shadow-accent: #06B6D4;
 
-  /* Neo-Brutalist 0px sharp corners */
-  --radius-control: 0px;
-  --radius-card: 0px;
-  --radius-modal: 0px;
+  /* Soft-tech corners */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-modal: 16px;
 }
 
 :root {
   color-scheme: dark;
-  accent-color: #C8102E;
+  accent-color: #06B6D4;
   --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
-  --grid-line-color: rgba(142, 147, 155, 0.14);
+  --grid-line-color: rgba(56, 223, 245, 0.08);
   --scanline-color: rgba(0, 0, 0, 0.24);
-  --pyramid-c1: #6B0B1A;
-  --pyramid-c2: #C8102E;
-  --pyramid-c3: #FF1E2D;
-  --pyramid-c4: #FF8A93;
-  --pyramid-shadow: rgba(255, 30, 45, 0.72);
+  --pyramid-c1: #0E7490;
+  --pyramid-c2: #06B6D4;
+  --pyramid-c3: #67E8F9;
+  --pyramid-c4: #A5F3FC;
+  --pyramid-shadow: rgba(6, 182, 212, 0.55);
 }
 
 :root[data-theme="light"] {
@@ -83,14 +83,14 @@
   --color-border: #C8C6BE;
   --color-border-strong: #111215;
 
-  --color-primary: #C8102E;
-  --color-primary-hover: #A71C1E;
+  --color-primary: #0E7490;
+  --color-primary-hover: #155E75;
   --color-primary-fg: #FFFFFF;
 
-  --color-accent: #C8102E;
+  --color-accent: #0E7490;
   --color-accent-fg: #FFFFFF;
-  --color-accent-ink: #B81424;
-  --color-signal: #C8102E;
+  --color-accent-ink: #0E7490;
+  --color-signal: #0891B2;
   --color-gunmetal: #525660;
 
   --color-danger: #B91C1C;
@@ -109,15 +109,15 @@
   --color-demo-fg: #92400E;
 
   --color-shadow: #111215;
-  --color-shadow-accent: #A71C1E;
+  --color-shadow-accent: #0E7490;
 
-  --grid-line-color: rgba(17, 18, 21, 0.08);
+  --grid-line-color: rgba(14, 116, 144, 0.07);
   --scanline-color: rgba(17, 18, 21, 0.08);
-  --pyramid-c1: #111215;
-  --pyramid-c2: #A71C1E;
-  --pyramid-c3: #C8102E;
-  --pyramid-c4: #FF5C66;
-  --pyramid-shadow: rgba(200, 16, 46, 0.42);
+  --pyramid-c1: #155E75;
+  --pyramid-c2: #0891B2;
+  --pyramid-c3: #22D3EE;
+  --pyramid-c4: #A5F3FC;
+  --pyramid-shadow: rgba(8, 145, 178, 0.35);
 }
 
 @layer base {
@@ -162,10 +162,10 @@
   --color-ink-muted: #B4BAC6;
   --color-border: #383C46;
   --color-border-strong: #8E939B;
-  --color-accent-ink: #FF5C66;
-  --color-signal: #FF1E2D;
+  --color-accent-ink: #38DFF5;
+  --color-signal: #67E8F9;
   --color-shadow: #000000;
-  --grid-line-color: rgba(142, 147, 155, 0.12);
+  --grid-line-color: rgba(56, 223, 245, 0.1);
 }
 
 .hero-video-fade {
@@ -217,7 +217,7 @@
 .mtx-range-input {
   --slider-track-size: 6px;
   --slider-thumb-size: 16px;
-  --slider-thumb-color: #C8102E;
+  --slider-thumb-color: #06B6D4;
 
   appearance: none;
   -webkit-appearance: none;
@@ -780,8 +780,8 @@ dialog.image-lightbox-dialog::backdrop {
   --cyber-face: var(--color-primary);
   --cyber-face-hover: var(--color-primary-hover);
   --cyber-border: var(--color-border-strong);
-  --cyber-plate: #631e29;
-  --cyber-glitch-1: #ff5c66;
+  --cyber-plate: #164E63;
+  --cyber-glitch-1: #A5F3FC;
   --cyber-glitch-2: #111215;
   color: var(--color-primary-fg);
 }
@@ -819,7 +819,7 @@ dialog.image-lightbox-dialog::backdrop {
 :root[data-theme="light"] .mtx-cyber-primary {
   --cyber-plate: #111215;
   --cyber-border: #111215;
-  --cyber-glitch-1: #ffe4e6;
+  --cyber-glitch-1: #CFFAFE;
   --cyber-glitch-2: #111215;
 }
 

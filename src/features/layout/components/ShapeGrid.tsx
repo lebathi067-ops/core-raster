@@ -272,7 +272,7 @@ export function ShapeGrid({
   direction = 'diagonal',
   speed = 0.35,
   lineColor = 'rgba(142, 147, 155, 0.14)',
-  hoverColor = '#FF1E2D',
+  hoverColor = '#67E8F9',
   hoverFillColor,
   fillOpacity = 0.22,
   radius = 1.6,

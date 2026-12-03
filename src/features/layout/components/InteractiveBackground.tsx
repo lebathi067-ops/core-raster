@@ -17,15 +17,15 @@ const GRID_THEME_CONFIG: Record<
 > = {
   dark: {
     lineColor: 'rgba(142, 147, 155, 0.14)',
-    hoverColor: '#FF1E2D',
-    hoverFillColor: 'rgba(200, 16, 46, 0.22)',
+    hoverColor: '#67E8F9',
+    hoverFillColor: 'rgba(6, 182, 212, 0.22)',
     fillOpacity: 0.24,
     glow: 0.35,
   },
   light: {
     lineColor: 'rgba(17, 18, 21, 0.11)',
-    hoverColor: '#C8102E',
-    hoverFillColor: 'rgba(200, 16, 46, 0.14)',
+    hoverColor: '#0891B2',
+    hoverFillColor: 'rgba(8, 145, 178, 0.14)',
     fillOpacity: 0.2,
     glow: 0.18,
   },
