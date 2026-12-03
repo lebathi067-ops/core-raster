@@ -103,6 +103,23 @@ export const orderItems = pgTable(
   ],
 );
 
+export const orderEmailResends = pgTable(
+  'order_email_resends',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    orderId: text('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    recipientEmail: text('recipient_email').notNull(),
+    sentAt: timestamp('sent_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('order_email_resends_kind_chk', sql`${t.kind} IN ('placed', 'delivered')`),
+    index('order_email_resends_order_kind_sent_idx').on(t.orderId, t.kind, t.sentAt.desc()),
+  ],
+);
+
 export const orderStatusEvents = pgTable(
   'order_status_events',
   {
