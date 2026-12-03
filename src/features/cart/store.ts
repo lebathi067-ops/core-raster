@@ -15,6 +15,7 @@ export interface CartStoredItem {
   quantity: number;
   lastKnownUnitPriceVnd: number | null;
   addedAt: string;
+  selected: boolean;
 }
 
 interface CartStoreState {
@@ -23,7 +24,10 @@ interface CartStoreState {
   setHasHydrated: (value: boolean) => void;
   addItem: (input: { productId: string; name?: string; unitPriceVnd: number; quantity?: number }) => boolean;
   setQuantity: (productId: string, quantity: number) => void;
+  setItemSelected: (productId: string, selected: boolean) => void;
+  setAllSelected: (selected: boolean) => void;
   removeItem: (productId: string) => void;
+  removeItems: (productIds: string[]) => void;
   clearCart: () => void;
   applyServerQuote: (quote: CartQuote) => void;
 }
@@ -75,6 +79,7 @@ export const useCartStore = create<CartStoreState>()(
               quantity: clampedQty,
               lastKnownUnitPriceVnd: unitPriceVnd,
               addedAt: new Date().toISOString(),
+              selected: true,
             },
           ],
         });
@@ -96,9 +101,30 @@ export const useCartStore = create<CartStoreState>()(
         }));
       },
 
+      setItemSelected(productId, selected) {
+        set((state) => ({
+          items: state.items.map((item) =>
+            item.productId === productId ? { ...item, selected } : item,
+          ),
+        }));
+      },
+
+      setAllSelected(selected) {
+        set((state) => ({
+          items: state.items.map((item) => ({ ...item, selected })),
+        }));
+      },
+
       removeItem(productId) {
         set((state) => ({
           items: state.items.filter((item) => item.productId !== productId),
+        }));
+      },
+
+      removeItems(productIds) {
+        const removedIds = new Set(productIds);
+        set((state) => ({
+          items: state.items.filter((item) => !removedIds.has(item.productId)),
         }));
       },
 
@@ -153,6 +179,13 @@ export const useCartStore = create<CartStoreState>()(
       version: 1,
       storage: createValidatedLocalPersistStorage(cartStoredStateSchema),
       partialize: (state) => ({ items: state.items }),
+      merge: (persistedState, currentState) => {
+        const persisted = cartStoredStateSchema.parse(persistedState);
+        return {
+          ...currentState,
+          items: persisted.items.map((item) => ({ ...item, selected: item.selected ?? true })),
+        };
+      },
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

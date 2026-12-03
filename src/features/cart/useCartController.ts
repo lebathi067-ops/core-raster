@@ -44,7 +44,10 @@ export function useCartController(notice?: string | null) {
   const router = useRouter();
   const { state: authState, actions: authActions } = useAuthSession();
   const setQuantity = useCartStore((s) => s.setQuantity);
+  const setItemSelected = useCartStore((s) => s.setItemSelected);
+  const setAllSelected = useCartStore((s) => s.setAllSelected);
   const removeItem = useCartStore((s) => s.removeItem);
+  const cartItems = useCartStore((s) => s.items);
 
   const [pendingRemoveId, setPendingRemoveId] = useState<string | null>(null);
   const [draftQtyById, setDraftQtyById] = useState<Record<string, string>>({});
@@ -55,7 +58,19 @@ export function useCartController(notice?: string | null) {
   );
 
   const { items, hasHydrated, quoteQuery, quote } = useCartQuote('cart');
+  const { quote: selectedQuote, quoteQuery: selectedQuoteQuery } =
+    useCartQuote('cart-selection');
   const lines = quote?.lines ?? [];
+  const selectedProductIds = new Set(
+    cartItems.filter((item) => item.selected).map((item) => item.productId),
+  );
+  const selectedLines = lines.filter((line) => selectedProductIds.has(line.productId));
+  const selectedCount = selectedProductIds.size;
+  const hasSelectedStockIssue = selectedLines.some(
+    (line) =>
+      typeof line.stockQuantity === 'number' &&
+      (line.stockQuantity <= 0 || line.stockQuantity < line.quantity),
+  );
 
   function clearDraftQty(productId: string) {
     setDraftQtyById((previous) => {
@@ -102,6 +117,10 @@ export function useCartController(notice?: string | null) {
       showEmptyNotice: notice === 'empty-cart',
       isEmpty: hasHydrated && items.length === 0,
       lines,
+      selectedProductIds,
+      selectedCount,
+      allSelected: lines.length > 0 && selectedCount === lines.length,
+      selectedQuote,
       draftQtyById,
       subtotalVnd: quote?.subtotalVnd ?? 0,
       shippingFeeVnd: quote?.shippingFeeVnd ?? 0,
@@ -112,11 +131,14 @@ export function useCartController(notice?: string | null) {
       isAdvisoryDismissed,
       pendingRemoveId,
       isLoading: !hasHydrated || (items.length > 0 && quoteQuery.isLoading),
-      errorMessage: quoteQuery.error?.message ?? null,
+      errorMessage: selectedQuoteQuery.error?.message ?? quoteQuery.error?.message ?? null,
     },
     actions: {
       onDismissAdvisory: () => writeAdvisoryDismissed(true),
       onReopenAdvisory: () => writeAdvisoryDismissed(false),
+      onToggleSelected: (productId: string, selected: boolean) =>
+        setItemSelected(productId, selected),
+      onToggleAllSelected: (selected: boolean) => setAllSelected(selected),
       onIncrement: (productId: string, currentQty: number) => {
         const line = lines.find((l) => l.productId === productId);
         const maxQty =
@@ -149,7 +171,7 @@ export function useCartController(notice?: string | null) {
         setPendingRemoveId(null);
       },
       onProceedToCheckout: () => {
-        if (lines.length === 0) return;
+        if (selectedCount === 0 || hasSelectedStockIssue) return;
         if (!authState.isLoading && !authState.isAuthenticated) {
           authActions.openAuthModal({
             tab: 'login',

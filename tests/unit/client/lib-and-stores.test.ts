@@ -202,6 +202,25 @@ describe('client cart store', () => {
     );
   });
 
+  it('keeps selection state and removes only purchased products', () => {
+    const store = useCartStore.getState();
+    store.addItem({ productId: 'cpu-selected', unitPriceVnd: 1_000_000 });
+    store.addItem({ productId: 'gpu-unselected', unitPriceVnd: 2_000_000 });
+    useCartStore.getState().setItemSelected('gpu-unselected', false);
+
+    expect(
+      useCartStore.getState().items.map(({ productId, selected }) => [productId, selected]),
+    ).toEqual([
+      ['cpu-selected', true],
+      ['gpu-unselected', false],
+    ]);
+
+    useCartStore.getState().removeItems(['cpu-selected']);
+    expect(useCartStore.getState().items.map((item) => item.productId)).toEqual([
+      'gpu-unselected',
+    ]);
+  });
+
   it('builds consistent page metadata with OpenGraph defaults and optional noIndex', () => {
     const publicMeta = buildPageMetadata({
       title: 'Bộ vi xử lý (CPU)',

@@ -8,11 +8,13 @@ import { useCartStore } from './store';
 
 /** Queries `/api/cart/quote` for the current cart and syncs normalized line prices back into the store. */
 export function useCartQuote(
-  queryScope: 'cart' | 'checkout',
+  queryScope: 'cart' | 'cart-selection' | 'checkout',
   voucherId?: string | null,
   onVoucherRejected?: (error: ApiClientError) => void,
+  selectedOnly = queryScope === 'checkout' || queryScope === 'cart-selection',
 ) {
-  const items = useCartStore((s) => s.items);
+  const cartItems = useCartStore((s) => s.items);
+  const items = selectedOnly ? cartItems.filter((item) => item.selected) : cartItems;
   const hasHydrated = useCartStore((s) => s.hasHydrated);
   const applyServerQuote = useCartStore((s) => s.applyServerQuote);
 
@@ -49,10 +51,10 @@ export function useCartQuote(
   });
 
   useEffect(() => {
-    if (quoteQuery.data) {
+    if (quoteQuery.data && queryScope !== 'cart-selection') {
       applyServerQuote(quoteQuery.data);
     }
-  }, [quoteQuery.data, applyServerQuote]);
+  }, [quoteQuery.data, queryScope, applyServerQuote]);
 
   return {
     items,

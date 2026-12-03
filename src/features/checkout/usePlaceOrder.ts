@@ -74,7 +74,7 @@ export interface UsePlaceOrderOptions {
 export function usePlaceOrder({ onBeforeRedirect, onOrderPlaced }: UsePlaceOrderOptions) {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const clearCart = useCartStore((s) => s.clearCart);
+  const removeItems = useCartStore((s) => s.removeItems);
   const inFlightRef = useRef(false);
   const submittedKeyRef = useRef<string | null>(null);
 
@@ -87,7 +87,7 @@ export function usePlaceOrder({ onBeforeRedirect, onOrderPlaced }: UsePlaceOrder
       }),
     onSuccess: (res, request) => {
       submittedKeyRef.current = request.idempotencyKey;
-      clearCart();
+      removeItems(request.items.map((item) => item.productId));
       clearCheckoutAttempt();
       invalidateOrderLists(queryClient);
       void queryClient.invalidateQueries({ queryKey: ['vouchers'] });

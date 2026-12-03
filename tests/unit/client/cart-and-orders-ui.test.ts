@@ -389,6 +389,20 @@ describe('Cart and Order UI views', () => {
         },
       ],
       draftQtyById: {},
+      selectedProductIds: new Set(['cpu-amd-ryzen-7-9800x3d']),
+      selectedCount: 1,
+      allSelected: true,
+      selectedQuote: {
+        lines: [],
+        removed: [],
+        totalQuantity: 1,
+        subtotalVnd: 14_390_000,
+        shippingFeeVnd: 50_000 as const,
+        freeShipping: false,
+        discountVnd: 0,
+        appliedVoucher: null,
+        totalVnd: 14_440_000,
+      },
       hasStockIssue: false,
       subtotalVnd: 14_390_000,
       shippingFeeVnd: 50_000 as const,
@@ -427,6 +441,8 @@ describe('Cart and Order UI views', () => {
     const cartActions = {
       onDismissAdvisory: vi.fn(),
       onReopenAdvisory: vi.fn(),
+      onToggleSelected: vi.fn(),
+      onToggleAllSelected: vi.fn(),
       onIncrement: vi.fn(),
       onDecrement: vi.fn(),
       onQtyInputChange: vi.fn(),
@@ -449,6 +465,8 @@ describe('Cart and Order UI views', () => {
       createElement(CartView, { state: cartBaseState, actions: cartActions }),
     );
     expect(expandedCartHtml).toContain('data-testid="cart-advisory-banner"');
+    expect(expandedCartHtml).toContain('data-testid="cart-select-all"');
+    expect(expandedCartHtml).toContain('data-testid="cart-item-select-cpu-amd-ryzen-7-9800x3d"');
     expect(expandedCartHtml).toContain(`${VI_MESSAGES.cart.advisories.heading} (2)`);
     expect(expandedCartHtml).not.toContain('Lưu ý kỹ thuật cho giỏ hàng');
     expect(expandedCartHtml).toContain('data-testid="cart-advisory-dismiss"');

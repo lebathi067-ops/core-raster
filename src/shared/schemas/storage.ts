@@ -10,6 +10,7 @@ export const cartStoredStateSchema = z.object({
         quantity: z.number().int().min(CART_MIN_QTY).max(CART_MAX_QTY),
         lastKnownUnitPriceVnd: z.number().int().positive().nullable(),
         addedAt: z.string(),
+        selected: z.boolean().optional(),
       }),
     )
     .max(CART_MAX_ITEMS),

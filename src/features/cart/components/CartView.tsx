@@ -237,9 +237,17 @@ export function CartView({ state, actions }: CartViewProps) {
 
   const hasStockIssue = state.lines.some(
     (line) =>
+      state.selectedProductIds.has(line.productId) &&
       typeof line.stockQuantity === 'number' &&
       (line.stockQuantity <= 0 || line.stockQuantity < line.quantity),
   );
+  const selectedTotals = state.selectedQuote ?? {
+    totalQuantity: 0,
+    subtotalVnd: 0,
+    shippingFeeVnd: 0,
+    freeShipping: false,
+    totalVnd: 0,
+  };
 
   return (
     <div className="flex flex-col gap-5 pb-24 sm:gap-6 lg:pb-0">
@@ -288,9 +296,21 @@ export function CartView({ state, actions }: CartViewProps) {
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="flex min-w-0 flex-col gap-3 lg:col-span-2">
+            <label className="flex min-h-10 cursor-pointer items-center gap-2.5 px-1 text-sm font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={state.allSelected}
+                aria-label={VI_MESSAGES.cart.selectAll}
+                data-testid={TEST_IDS.cart.selectAll}
+                onChange={(event) => actions.onToggleAllSelected(event.target.checked)}
+                className="h-4 w-4 accent-accent-ink"
+              />
+              <span>{VI_MESSAGES.cart.selectAll}</span>
+            </label>
             {state.lines.map((line) => {
               const inputValue =
                 state.draftQtyById[line.productId] ?? String(line.quantity);
+              const isSelected = state.selectedProductIds.has(line.productId);
               return (
                 <Card
                   key={line.productId}
@@ -298,6 +318,16 @@ export function CartView({ state, actions }: CartViewProps) {
                   className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:p-4"
                 >
                   <div className="flex min-w-0 items-start gap-3 sm:items-center">
+                    <input
+                      type="checkbox"
+                      checked={isSelected}
+                      aria-label={VI_MESSAGES.cart.selectItemAria(line.name)}
+                      data-testid={TEST_IDS.cart.itemSelect(line.productId)}
+                      onChange={(event) =>
+                        actions.onToggleSelected(line.productId, event.target.checked)
+                      }
+                      className="mt-1 h-4 w-4 shrink-0 accent-accent-ink sm:mt-0"
+                    />
                     <ProductImage
                       src={line.imageUrl}
                       alt={line.name}
@@ -397,18 +427,25 @@ export function CartView({ state, actions }: CartViewProps) {
               <div className="flex justify-between text-sm">
                 <span className="text-ink-muted">{VI_MESSAGES.cart.totalQuantityLabel}</span>
                 <span className="font-mono font-semibold tabular-nums text-ink">
-                  {state.totalQuantity}
+                  {selectedTotals.totalQuantity}
                 </span>
               </div>
+              <p className="text-xs text-ink-muted">
+                {VI_MESSAGES.cart.selectedItemsSummary(state.selectedCount)}
+              </p>
               <OrderTotalsRows
                 variant="cart"
-                totals={state}
+                totals={selectedTotals}
                 beforeTotal={<p className="text-xs text-ink-muted">{VI_MESSAGES.cart.freeShippingHint}</p>}
               />
               <Button
                 variant="primary"
                 size="lg"
-                disabled={state.lines.length === 0 || hasStockIssue}
+                disabled={
+                  state.selectedCount === 0 ||
+                  !state.selectedQuote ||
+                  hasStockIssue
+                }
                 data-testid={TEST_IDS.cart.checkout}
                 onClick={actions.onProceedToCheckout}
               >
@@ -451,21 +488,25 @@ export function CartView({ state, actions }: CartViewProps) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs font-medium text-ink-muted">{VI_MESSAGES.cart.total}</span>
-              {state.freeShipping ? (
+              {selectedTotals.freeShipping ? (
                 <Badge variant="success" className="px-1.5 py-0 text-[10px]">
                   {VI_MESSAGES.common.freeShippingLabel}
                 </Badge>
               ) : null}
             </div>
             <p className="font-mono text-base font-bold tabular-nums text-accent-ink">
-              {formatVnd(state.totalVnd)}
+              {formatVnd(selectedTotals.totalVnd)}
             </p>
           </div>
           <Button
             variant="primary"
             size="md"
             cyber={false}
-            disabled={state.lines.length === 0 || hasStockIssue}
+            disabled={
+              state.selectedCount === 0 ||
+              !state.selectedQuote ||
+              hasStockIssue
+            }
             className="min-h-11 shrink-0 px-4"
             onClick={actions.onProceedToCheckout}
           >

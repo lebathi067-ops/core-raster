@@ -516,6 +516,9 @@ export const VI_MESSAGES = {
         ? 'Sản phẩm này hiện đã hết hàng.'
         : `Chỉ còn ${remaining} sản phẩm trong kho.`,
     totalQuantityLabel: 'Tổng số lượng sản phẩm',
+    selectAll: 'Chọn tất cả',
+    selectItemAria: (name: string) => `Chọn ${name} để mua`,
+    selectedItemsSummary: (count: number) => `Đã chọn ${count} sản phẩm`,
     unitPriceLabel: 'Đơn giá',
     quantityLabel: 'Số lượng',
     decreaseQtyAria: (name: string) => `Giảm số lượng ${name}`,
