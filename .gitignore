@@ -45,3 +45,4 @@ Thumbs.db
 *_analysis_report.txt
 
 *:Zone.Identifier
+.env
